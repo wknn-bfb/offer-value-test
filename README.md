@@ -38,7 +38,12 @@ node tests/e2e.mjs
 
 ## 部署（GitHub Pages）
 
-纯静态、无构建步骤。把仓库推到 GitHub，在仓库 Settings → Pages 中选择 `main` 分支、根目录 `/`，保存后即可获得 `https://<用户名>.github.io/<仓库名>/` 的 HTTPS 地址。
+纯静态、无构建步骤，已部署到 GitHub Pages（HTTPS）：
+
+- 仓库：`https://github.com/wknn-bfb/offer-value-test`
+- 线上地址：`https://wknn-bfb.github.io/offer-value-test/`
+
+如迁移到其他账号/仓库，只需在仓库 Settings → Pages 中选择 `main` 分支、根目录 `/`，保存后即可获得 `https://<用户名>.github.io/<仓库名>/` 的 HTTPS 地址。
 
 ## 当前不包含
 

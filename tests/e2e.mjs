@@ -41,12 +41,26 @@ const ev = async (expr) => {
 };
 const results = []; let failed = 0;
 const check = (name, ok, extra = "") => { results.push(`${ok ? "PASS" : "FAIL"} ${name}${extra ? " — " + extra : ""}`); if (!ok) failed++; console.log(results.at(-1)); };
-const shot = async (name) => { const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); writeFileSync(path.join(shots, name), Buffer.from(r.result.data, "base64")); };
+const KEEP_SHOTS = new Set(["m390-intro.png", "m390-quiz.png", "m390-result-top.png", "m390-result-bottom.png", "m390-image-modal.png", "v320-quiz.png", "v320-result.png", "v768-quiz.png", "card-sample.png", "card-tie3.png"]);
+const shot = async (name) => {
+  if (!process.env.KEEP_ALL_SHOTS && !KEEP_SHOTS.has(name)) return;
+  const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+  writeFileSync(path.join(shots, name), Buffer.from(r.result.data, "base64"));
+};
 const setViewport = async (w, h, mobile = true) => {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile });
   await send("Emulation.setTouchEmulationEnabled", { enabled: mobile });
 };
-const load = async () => { await send("Page.navigate", { url }); await sleep(1000); await sleep(400); };
+const load = async () => {
+  await ev(`window.__reloading = true; 1`).catch(() => {});
+  await send("Page.navigate", { url });
+  for (let i = 0; i < 100; i++) {
+    await sleep(150);
+    const ready = await ev(`!window.__reloading && document.readyState === 'complete' && typeof DIMENSIONS !== 'undefined'`).catch(() => false);
+    if (ready) { await sleep(350); return; }
+  }
+  throw new Error(`Page load timeout: ${url}`);
+};
 const click = (sel, i = 0) => ev(`document.querySelectorAll(${JSON.stringify(sel)})[${i}].click(); 1`);
 const overflow = () => ev(`document.documentElement.scrollWidth - window.innerWidth`);
 // 逐题作答。前 7 题选择后依赖“自动进入下一题”，最后一题手动点“生成”。

@@ -1,4 +1,4 @@
-测试目标：file:///E:/%E5%AD%A6%E6%A0%A1/%E5%AE%9E%E4%B9%A0%E7%9B%B8%E5%85%B3/offer-value-test-xhs/index.html
+测试目标：https://wknn-bfb.github.io/offer-value-test/
 PASS 全部 390625 种答案组合：计数合计为 8、占比合计 100%、排序正确、并列正确 — {"total":390625,"bad":[],"ties2":51100,"ties3p":63000,"secEmpty":13305}
 PASS 入口页显示、开始按钮存在
 PASS 进入第 1 题，下一题按钮初始为禁用
