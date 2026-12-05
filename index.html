@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="用 8 道人生选择场景，看清你在财富、自由、成长、稳定与生活之间的价值偏好。">
+  <title>你想要什么样的人生？｜Offer 价值偏好测试</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f2ec;
+      --paper: #fffefa;
+      --ink: #202820;
+      --muted: #777e76;
+      --line: #e3e4dc;
+      --accent: #b8ef6d;
+      --accent-dark: #37561e;
+      --shadow: 0 18px 50px rgba(32, 40, 32, .07);
+      --wealth: #d99a37;
+      --freedom: #57985e;
+      --growth: #6687ca;
+      --stability: #9278bd;
+      --life: #d77c67;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh; min-height: 100dvh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(184,239,109,.16), transparent 26rem),
+        radial-gradient(circle at 95% 34%, rgba(102,135,202,.08), transparent 25rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button { font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline: 3px solid rgba(55,86,30,.4); outline-offset: 3px; }
+    .app-shell { width: min(100%, 760px); min-height: 100vh; margin: 0 auto; padding: 0 22px 44px; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+    .brand-mark { width: 29px; height: 29px; border-radius: 10px; background: var(--ink); color: var(--accent); display: grid; place-items: center; font-size: 15px; }
+    .brand-sub { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .13em; margin-top: 2px; }
+    .top-note { color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    .screen { display: none; animation: rise .34s ease both; }
+    .screen.active { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Intro */
+    .intro { padding: clamp(35px, 8vh, 75px) 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-dark); background: rgba(184,239,109,.28); border: 1px solid rgba(87,152,94,.17); border-radius: 999px; padding: 8px 12px; font-size: 11px; font-weight: 750; letter-spacing: .12em; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #6d9f3b; }
+    .hero-title { max-width: 650px; margin: 26px 0 17px; font-size: clamp(37px, 8.4vw, 65px); line-height: 1.16; letter-spacing: -.065em; font-weight: 850; }
+    .hero-title .highlight { position: relative; z-index: 0; white-space: nowrap; }
+    .hero-title .highlight::after { content: ""; position: absolute; z-index: -1; left: -2px; right: -3px; bottom: 5px; height: 35%; background: var(--accent); border-radius: 5px; transform: rotate(-1.2deg); }
+    .hero-copy { max-width: 520px; color: #646d63; font-size: 15px; line-height: 1.9; margin: 0; }
+    .intro-visual { margin: 34px 0 27px; min-height: 174px; border-radius: var(--radius-xl); background: #273328; color: #f7f6ef; padding: 22px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .intro-visual::before { content: ""; position: absolute; width: 215px; height: 215px; right: -30px; top: -92px; border: 1px solid rgba(184,239,109,.4); border-radius: 50%; box-shadow: 0 0 0 25px rgba(184,239,109,.045), 0 0 0 52px rgba(184,239,109,.035); }
+    .intro-visual::after { content: ""; position: absolute; width: 105px; height: 105px; right: 72px; bottom: -59px; border-radius: 50%; background: var(--accent); opacity: .95; filter: blur(.2px); }
+    .visual-label { position: relative; z-index: 1; color: #c5d0bf; font-size: 10px; letter-spacing: .16em; }
+    .visual-statement { position: relative; z-index: 1; margin-top: 18px; max-width: 390px; font-size: clamp(20px, 4vw, 27px); font-weight: 750; line-height: 1.5; letter-spacing: -.03em; }
+    .visual-statement em { color: var(--accent); font-style: normal; }
+    .feature-row { display: flex; gap: 9px; flex-wrap: wrap; margin: 22px 0 28px; }
+    .feature-chip { border: 1px solid var(--line); color: #667064; background: rgba(255,254,250,.6); padding: 8px 11px; border-radius: 999px; font-size: 11px; }
+    .primary-btn { border: 0; border-radius: 999px; background: var(--ink); color: white; min-height: 58px; padding: 0 25px; font-weight: 750; font-size: 15px; display: inline-flex; justify-content: center; align-items: center; gap: 20px; cursor: pointer; box-shadow: 0 9px 20px rgba(32,40,32,.13); transition: transform .18s, background .18s; }
+    @media (hover: hover) { .primary-btn:hover { background: #344334; transform: translateY(-1px); } }
+    .primary-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+    .btn-arrow { font-size: 20px; color: var(--accent); line-height: 1; }
+    .fine-print { color: #939990; font-size: 10px; line-height: 1.7; margin: 17px 0 0; }
+
+    /* Quiz */
+    .quiz-wrap { padding: 16px 0 25px; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+    .quiz-count { font-size: 12px; font-weight: 750; letter-spacing: .05em; }
+    .quiz-count span { color: var(--muted); font-weight: 500; }
+    .exit-btn { border: 0; background: transparent; color: var(--muted); padding: 7px 0 7px 12px; font-size: 11px; cursor: pointer; }
+    .progress-track { height: 5px; border-radius: 99px; overflow: hidden; background: #e5e7df; }
+    .progress-fill { height: 100%; width: 0; background: var(--accent-dark); border-radius: inherit; transition: width .3s ease; }
+    .question-area { padding-top: clamp(33px, 7vh, 55px); }
+    .question-kicker { color: #879084; font-size: 10px; letter-spacing: .15em; font-weight: 750; text-transform: uppercase; }
+    .question-title { margin: 13px 0 11px; font-size: clamp(25px, 6vw, 35px); line-height: 1.34; letter-spacing: -.045em; font-weight: 820; }
+    .question-hint { margin: 0 0 26px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      width: 100%; display: grid; grid-template-columns: 34px 1fr 20px; align-items: center; gap: 12px;
+      min-height: 66px; padding: 14px 16px; text-align: left; color: var(--ink);
+      border: 1px solid #e2e4dc; border-radius: var(--radius-md); background: rgba(255,254,250,.83);
+      cursor: pointer; transition: border .16s, background .16s, transform .16s; box-shadow: 0 4px 14px rgba(32,40,32,.025);
+    }
+    @media (hover: hover) { .option:hover { border-color: #aeb9a7; transform: translateY(-1px); } }
+    .option.selected { border-color: #628b47; background: #f0f7e8; box-shadow: inset 0 0 0 1px #628b47; }
+    .option-key { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: #f0f1eb; color: #6c7569; font-size: 11px; font-weight: 800; }
+    .option.selected .option-key { background: var(--accent); color: #263b1c; }
+    .option-text { font-size: 13px; line-height: 1.7; }
+    .option-check { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #d6dad1; display: grid; place-items: center; color: transparent; font-size: 11px; }
+    .option.selected .option-check { background: var(--accent-dark); border-color: var(--accent-dark); color: white; }
+    .quiz-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 25px; }
+    .text-btn { border: 0; padding: 13px 5px; background: transparent; color: #6f786d; font-size: 12px; cursor: pointer; }
+    .next-btn { min-height: 49px; padding: 0 22px; font-size: 13px; }
+
+    /* Results */
+    .result-wrap { padding: 14px 0 35px; }
+    .result-kicker { color: var(--accent-dark); font-size: 10px; letter-spacing: .16em; font-weight: 800; }
+    .result-hero { background: #273328; color: #f7f6ef; border-radius: var(--radius-xl); padding: 27px 24px 25px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .result-hero::after { content: ""; position: absolute; width: 160px; height: 160px; border-radius: 50%; right: -65px; top: -72px; border: 1px solid rgba(184,239,109,.4); box-shadow: 0 0 0 20px rgba(184,239,109,.04), 0 0 0 42px rgba(184,239,109,.03); }
+    .result-overline { color: #bfccb9; font-size: 10px; letter-spacing: .13em; position: relative; z-index: 1; }
+    .result-title { position: relative; z-index: 1; margin: 16px 0 9px; font-size: clamp(29px, 7vw, 44px); line-height: 1.2; letter-spacing: -.055em; font-weight: 850; }
+    .result-tagline { position: relative; z-index: 1; color: #d5decf; font-size: 14px; line-height: 1.8; margin: 0; max-width: 540px; }
+    .result-section { margin-top: 18px; padding: 22px 20px; border: 1px solid var(--line); background: rgba(255,254,250,.86); border-radius: var(--radius-lg); }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 17px; }
+    .section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .section-heading span { color: #939990; font-size: 10px; }
+    .distribution { display: grid; gap: 15px; }
+    .dimension-row { display: grid; grid-template-columns: 56px 1fr 48px; align-items: center; gap: 10px; }
+    .dimension-name { font-size: 12px; font-weight: 750; }
+    .dimension-track { height: 9px; border-radius: 99px; background: #eff0eb; overflow: hidden; }
+    .dimension-fill { height: 100%; border-radius: inherit; width: 0; transition: width .65s cubic-bezier(.2,.75,.2,1); }
+    .dimension-percent { font-size: 12px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .rank-caption { color: #9a9f96; font-size: 9px; grid-column: 2 / 4; margin-top: -6px; }
+    .insight-card { padding: 18px 0 0; }
+    .insight-card + .insight-card { border-top: 1px solid var(--line); margin-top: 18px; }
+    .insight-label { display: inline-flex; align-items: center; gap: 7px; color: #788173; font-size: 10px; font-weight: 800; letter-spacing: .08em; margin-bottom: 9px; }
+    .insight-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .insight-title { margin: 0 0 8px; font-size: 17px; font-weight: 820; letter-spacing: -.03em; }
+    .insight-copy { color: #626b61; font-size: 13px; line-height: 1.9; margin: 0; }
+    .focus-list { margin: 12px 0 0; padding: 0 0 0 18px; color: #626b61; font-size: 12px; line-height: 1.85; }
+    .focus-list li { padding-left: 3px; margin: 4px 0; }
+    .question-prompt { margin-top: 13px; padding: 13px 14px; border-radius: 12px; background: #f0f4e9; color: #40513a; font-size: 12px; line-height: 1.8; }
+    .secondary-box { background: #f7f7f1; border-radius: 13px; padding: 14px; margin-top: 10px; }
+    .secondary-box .insight-title { font-size: 14px; }
+    .secondary-box .insight-copy { font-size: 12px; }
+    .disclaimer { color: #858d82; font-size: 10px; line-height: 1.85; padding: 3px 2px; }
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 17px; }
+    .result-actions .primary-btn { min-height: 52px; padding: 0 13px; font-size: 12px; gap: 8px; }
+    .secondary-btn { border: 1px solid #d9ddd4; border-radius: 999px; background: rgba(255,254,250,.72); color: var(--ink); min-height: 52px; font-size: 12px; font-weight: 750; cursor: pointer; padding: 0 13px; }
+    .restart-btn { width: 100%; margin-top: 11px; min-height: 46px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: #263327; color: white; border-radius: 999px; padding: 11px 17px; font-size: 12px; box-shadow: 0 8px 25px rgba(0,0,0,.18); transition: .22s; z-index: 20; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .footer-note { text-align: center; color: #a1a69e; font-size: 9px; line-height: 1.7; margin: 26px 0 0; }
+
+    @media (min-width: 700px) {
+      .app-shell { padding-left: 34px; padding-right: 34px; }
+      .intro { padding-top: 72px; }
+      .intro-visual { min-height: 190px; padding: 27px 30px; }
+      .question-area { padding-top: 55px; }
+      .option { min-height: 72px; padding: 16px 19px; }
+      .result-section { padding: 25px 26px; }
+    }
+    .modal { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 18px; background: rgba(20,26,20,.88); }
+    .modal.show { display: flex; }
+    .modal img { max-width: 100%; max-height: 76vh; max-height: 76dvh; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.4); -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+    .modal-tip { color: #f4f2ec; font-size: 14px; font-weight: 700; text-align: center; line-height: 1.7; }
+    .modal-tip small { display: block; color: #b9c4b3; font-weight: 500; font-size: 12px; }
+    .modal-close { border: 0; border-radius: 999px; background: var(--accent); color: #263b1c; min-height: 46px; padding: 0 30px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .modal textarea { width: 100%; max-width: 420px; height: 150px; border-radius: 12px; border: 0; padding: 12px; font: inherit; font-size: 14px; line-height: 1.7; }
+    @media (max-width: 420px) {
+      .topbar { height: 62px; }
+      .question-area { padding-top: 22px; }
+      .question-title { font-size: 21px; line-height: 1.45; letter-spacing: -.03em; margin: 10px 0 8px; }
+      .question-hint { margin-bottom: 16px; font-size: 11px; }
+      .options { gap: 8px; }
+      .option { min-height: 58px; padding: 11px 13px; }
+      .quiz-wrap { padding-top: 6px; }
+      .hero-title { margin-top: 20px; }
+      .intro { padding-top: 24px; }
+      .intro-visual { margin: 24px 0 20px; }
+    }
+    @media (max-width: 370px) {
+      .app-shell { padding-left: 16px; padding-right: 16px; }
+      .option { grid-template-columns: 29px 1fr 18px; gap: 9px; padding: 12px; }
+      .option-text { font-size: 12px; }
+      .result-actions { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="人生价值偏好测试">
+        <div class="brand-mark">向</div>
+        <div><div>人生选择偏好</div><div class="brand-sub">VALUE COMPASS</div></div>
+      </div>
+      <div class="top-note">OFFER · LIFE · CHOICE</div>
+    </header>
+
+    <section id="introScreen" class="screen active" aria-labelledby="heroTitle">
+      <div class="intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 2–3 MIN · 8 QUESTIONS</div>
+        <h1 id="heroTitle" class="hero-title">你以为你在选 <span class="highlight">Offer</span>，其实你在选择自己想过的人生。</h1>
+        <p class="hero-copy">薪资、平台、发展、城市……面对几个都不错的机会，为什么还是很难选？也许你需要先看清，自己究竟把什么放在更优先的位置。</p>
+        <div class="intro-visual" aria-hidden="true">
+          <div class="visual-label">A LITTLE CLARITY FOR YOUR NEXT CHOICE</div>
+          <div class="visual-statement">金钱、自由、成长、稳定、生活。<br>当它们不能同时拥有，<em>你会先选哪一个？</em></div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-chip">8 道真实选择场景</span>
+          <span class="feature-chip">没有标准答案</span>
+          <span class="feature-chip">生成五维偏好画像</span>
+        </div>
+        <button id="startBtn" class="primary-btn" type="button">开始测试 <span class="btn-arrow">↗</span></button>
+        <p class="fine-print">本测试只整理你在不同价值冲突中的相对选择，不分析选择背后的原因。结果仅供自我梳理，不替你做职业决定。</p>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-label="测试答题">
+      <div class="quiz-wrap">
+        <div class="quiz-meta">
+          <div class="quiz-count">QUESTION <span id="questionNumber">01 / 08</span></div>
+          <button id="exitBtn" class="exit-btn" type="button">退出测试 ×</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progressTrack"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="question-area">
+          <div id="questionKicker" class="question-kicker">SCENE 01</div>
+          <h2 id="questionTitle" class="question-title"></h2>
+          <p class="question-hint">请选择最接近你真实偏好的一项。没有正确答案，按第一反应作答即可。</p>
+          <div id="options" class="options" role="group" aria-label="选择一个答案"></div>
+          <div class="quiz-actions">
+            <button id="prevBtn" class="text-btn" type="button">← 上一题</button>
+            <button id="nextBtn" class="primary-btn next-btn" type="button" disabled>下一题 <span class="btn-arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" aria-label="测试结果">
+      <div class="result-wrap">
+        <div class="result-kicker">YOUR VALUE PROFILE · 结果已生成</div>
+        <div id="resultHero" class="result-hero" style="margin-top:13px"></div>
+        <section class="result-section" aria-labelledby="distributionTitle">
+          <div class="section-heading"><h2 id="distributionTitle">你的价值偏好分布</h2><span>本次 8 道选择的占比</span></div>
+          <div id="distribution" class="distribution"></div>
+        </section>
+        <section id="mainInsights" class="result-section"></section>
+        <section id="secondaryInsights" class="result-section" hidden></section>
+        <section class="result-section">
+          <div class="section-heading"><h2>把偏好带回 Offer 选择</h2><span>CHECK BEFORE YOU CHOOSE</span></div>
+          <div id="offerFocus"></div>
+        </section>
+        <section class="result-section">
+          <div class="section-heading"><h2>关于这份结果</h2><span>READ THIS FIRST</span></div>
+          <p class="disclaimer">这份画像反映的是你在本次 8 个场景中的相对选择偏好。占比表示你在这些题目里把多少次优先选择给了某个价值，不代表你人生中有多少比例属于它，也不代表你不重视其他价值。它可以帮你整理 Offer 选择思路，但不替你做决定。这是一份轻量自我探索工具，不是经过标准化验证的心理测量量表。</p>
+        </section>
+        <div class="result-actions">
+          <button id="saveBtn" class="primary-btn" type="button">保存结果图片 <span class="btn-arrow">↓</span></button>
+          <button id="shareBtn" class="secondary-btn" type="button">分享我的结果 ↗</button>
+        </div>
+        <button id="restartBtn" class="restart-btn" type="button">重新测试 ↻</button>
+        <p class="footer-note">VALUE COMPASS · 看清偏好，再做选择</p>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="结果图片">
+    <img id="modalImg" alt="我的价值偏好结果图">
+    <div class="modal-tip">长按图片，保存到相册<small>保存后可以发到小红书或发给朋友</small></div>
+    <button id="modalClose" class="modal-close" type="button">关闭</button>
+  </div>
+  <div id="textModal" class="modal" role="dialog" aria-modal="true" aria-label="复制文字">
+    <div class="modal-tip">请长按下方文字，全选并复制</div>
+    <textarea id="modalText" readonly></textarea>
+    <button id="textClose" class="modal-close" type="button">关闭</button>
+  </div>
+
+  <script>
+    "use strict";
+
+    const DIMENSIONS = {
+      wealth: {
+        key: "wealth", label: "财富", typeName: "财富积累型", color: "#d99a37",
+        short: "你希望把努力转化为看得见的经济底气。",
+        description: "在工作和人生选择中，你相对更看重经济回报与长期积累。收入对你来说不只是一个数字，也意味着更大的消费空间、抵御风险的能力，以及未来做选择时的底气。面对不同机会时，你通常会留意收入上限、实际到手金额和长期回报，而不只看眼前的岗位名称。",
+        focus: ["固定薪资、绩效、奖金、补贴和股权分别占多少，兑现条件是什么。", "扣除税费、住房、通勤等成本后，实际能留下多少。", "收入增长路径是否清楚，增长依赖什么条件。", "更高回报对应的工时、压力和不确定性是否值得。"],
+        question: "这份更高的回报，值得我长期付出哪些时间、精力和风险？"
+      },
+      freedom: {
+        key: "freedom", label: "自由", typeName: "自主掌舵型", color: "#57985e",
+        short: "你在意的不只是做什么，更在意能不能自己决定怎么做。",
+        description: "在工作和人生选择中，你相对更看重自主权。你希望对工作方法、时间安排、地点或推进节奏拥有一定决定权，不喜欢所有事情都被外部规则和他人安排。对你来说，一份有吸引力的工作不仅要有合理的回报，也应该给你留下调整和选择的空间。自由不一定意味着少工作，而是你希望自己对如何投入有更多主动权。",
+        focus: ["工作时间、办公地点和工作方式是否真的有协商空间。", "岗位的决策范围有多大，哪些事情可以自己决定。", "团队管理是重结果还是重过程，是否存在过度管控。", "招聘时承诺的灵活和自主，入职后是否能实际兑现。"],
+        question: "这份工作给我的自主权是真实可执行的，还是只存在于招聘话术里？"
+      },
+      growth: {
+        key: "growth", label: "成长", typeName: "成长进阶型", color: "#6687ca",
+        short: "你希望每一段经历，都能让自己比过去更有能力。",
+        description: "在工作和人生选择中，你相对更看重能力提升、专业积累和挑战带来的进步。比起单纯维持熟悉的节奏，你更愿意接触新问题、承担更复杂的任务，并在解决问题的过程中提升自己。你会关注一份工作能否带来真正可迁移的能力，而不只是职位名称、平台光环或短期的新鲜感。",
+        focus: ["入职后实际负责什么，是否能接触核心业务和关键问题。", "是否有清晰的反馈机制、优秀同事或有效的指导资源。", "能否获得完整负责项目的机会，而不只是执行零散任务。", "两三年后积累的能力，是否能迁移到其他团队或行业。"],
+        question: "两三年后，我会因为这份工作，具体多掌握哪些现在还不具备的能力？"
+      },
+      stability: {
+        key: "stability", label: "稳定", typeName: "确定性优先型", color: "#9278bd",
+        short: "你希望生活有清晰的边界，未来大致能够预期。",
+        description: "在工作和人生选择中，你相对更看重可预期性和风险边界。你会留意业务是否成熟、岗位职责是否清楚、收入是否稳定，以及组织和工作安排是否经常发生变化。对你来说，稳定并不意味着拒绝进步，而是不希望把未来押在自己难以判断、也难以承受的波动上。明确的边界能让你更踏实地安排生活和长期计划。",
+        focus: ["固定薪酬占比、绩效波动范围和奖金兑现条件。", "公司业务和团队是否成熟，组织调整是否频繁。", "岗位职责、考核目标和汇报关系是否明确。", "如果业务变化或岗位调整，自己是否有可承受的缓冲和退路。"],
+        question: "如果这份工作出现最不理想的变化，我能否承受它带来的影响？"
+      },
+      life: {
+        key: "life", label: "生活", typeName: "生活丰盈型", color: "#d77c67",
+        short: "工作是人生的一部分，不应该占据人生的全部。",
+        description: "在工作和人生选择中，你相对更看重工作之外的生活质量。你希望有时间经营重要的关系、照顾健康、发展兴趣，也希望日常生活里保留值得期待的体验。你并非不在意工作，而是不希望职业目标长期挤压生活中的其他部分。对你来说，一份好的工作应该能够支持生活，而不是让生活始终为工作让路。",
+        focus: ["实际工作时长、加班频率、出差要求和通勤成本。", "周末、晚间和休假是否真的能够由自己支配。", "工作节奏是否长期可持续，而不只是入职初期看起来轻松。", "工作地点和安排是否方便维持自己重视的关系与生活习惯。"],
+        question: "这份工作除了给我收入和发展，还会为我留下多少真正属于自己的生活？"
+      }
+    };
+
+    const SECONDARY_COPY = {
+      wealth: "同时，你也会关注经济回报。即使主导偏好不是收入最大化，你仍希望这份选择能带来合理、实际的物质回报，不让自己的长期安排缺少经济支撑。",
+      freedom: "同时，你也希望保留一定的自主空间。即使工作内容或回报很有吸引力，你仍会在意自己能否参与决定时间、地点或具体做法。",
+      growth: "同时，你也在意持续进步。除了眼前的工作条件，你还会考虑这段经历能否让自己积累新能力、接触更复杂的问题。",
+      stability: "同时，你也希望选择有清晰边界。即使愿意追求主导偏好，你仍会留意收入、岗位和业务变化是否在自己可以接受的范围内。",
+      life: "同时，你也希望给工作之外留出空间。即使愿意投入工作，你仍会考虑它是否影响关系、健康、兴趣和日常体验。"
+    };
+
+    const QUESTIONS = [
+      { id: "Q01", title: "两份条件都不错的 Offer", prompt: "你拿到几份条件都不错的 Offer，工作城市和公司平台差异不大。比较之后，你更倾向于哪一种？", options: [
+        ["A", "薪资与其他条件相近，但岗位包含陌生领域的核心项目，并有资深同事指导。"],
+        ["B", "薪酬略低一些，但公司业务成熟，岗位职责和未来安排比较明确。"],
+        ["C", "薪资相近，但可以自主安排部分工作时间、地点和推进方式。"],
+        ["D", "薪资相近，工作节奏规律，晚间和周末大多可以留给自己的生活。"],
+        ["E", "税前年薪高约 20%，但绩效压力和工作强度也更大。"]
+      ]},
+      { id: "Q03", title: "选择长期工作生活的城市", prompt: "你正在考虑去另一个城市工作和生活，几个城市的基本生活条件都能接受。你会优先考虑哪一点？", options: [
+        ["A", "离家人或朋友更近，日常环境和生活方式也更符合自己的期待。"],
+        ["B", "岗位不受固定办公地点限制，可以按自己的需要选择常驻城市和工作方式。"],
+        ["C", "当地产业成熟、就业机会相对稳定，未来职业选择更可预期。"],
+        ["D", "税后收入明显更高，扣除当地生活成本后仍能更快积累资产。"],
+        ["E", "当地产业资源和专业圈层更好，能接触更有挑战的机会。"]
+      ]},
+      { id: "Q06", title: "部门调整后的岗位选择", prompt: "公司进行组织调整，你需要在几个新岗位中选择一个。以下哪种岗位最符合你的优先考虑？", options: [
+        ["A", "新团队负责新业务，能够接触陌生领域，快速积累能力。"],
+        ["B", "工作节奏可持续，正常下班，减少对休息、家庭和个人时间的占用。"],
+        ["C", "对工作方法、资源分配和团队安排有较大的决定权。"],
+        ["D", "业务成熟、职责边界明确，团队和岗位变化较少。"],
+        ["E", "岗位有明确的业务激励和更高的收入上限。"]
+      ]},
+      { id: "Q07", title: "意外获得 10 万元奖金", prompt: "假设你意外获得 10 万元奖金，近期没有必须支付的大额开支。你最愿意怎么使用这笔钱？", options: [
+        ["A", "用于投资或增加长期资产。"],
+        ["B", "用于旅行、陪伴家人朋友、改善健康或发展兴趣。"],
+        ["C", "用于降低固定工作时长或选择更灵活的工作安排，增加时间自主权。"],
+        ["D", "用于学习新技能或完成专业进修。"],
+        ["E", "留作应急储备，让未来的生活更有确定性。"]
+      ]},
+      { id: "Q08", title: "有半年时间可以暂时不工作", prompt: "假设你有足够储蓄，可以安心休息半年，不必担心短期收入。你最想怎么安排这段时间？", options: [
+        ["A", "尝试一个有收入潜力的新项目，争取建立额外收入来源。"],
+        ["B", "不设固定行程，按自己的兴趣决定去哪里、做什么。"],
+        ["C", "陪伴重要的人、旅行、照顾健康或培养兴趣。"],
+        ["D", "学习新领域、完成专业作品或系统提升能力。"],
+        ["E", "做好预算并规划休息后的工作安排，确保生活平稳衔接。"]
+      ]},
+      { id: "Q09", title: "一家创业公司邀请你加入", prompt: "一家创业公司邀请你加入，业务有发展空间，但仍存在一定不确定性。你最看重哪一项条件？", options: [
+        ["A", "有股权或业务分红机会，未来收入潜力更高。"],
+        ["B", "从零到一打造产品，挑战复杂问题，快速积累能力。"],
+        ["C", "融资、业务计划和薪酬安排相对清晰，风险边界比较明确。"],
+        ["D", "对产品方向、团队和日常推进方式有较大的决策权。"],
+        ["E", "工作强度可持续，基本能够保留周末和私人生活。"]
+      ]},
+      { id: "Q11", title: "五年后回头看，什么最让你遗憾？", prompt: "想象五年后回头看现在的选择，以下哪一种情况最可能让你觉得遗憾？", options: [
+        ["A", "为了工作，错过了与重要的人相处、照顾健康和体验生活的机会。"],
+        ["B", "工作多年，能力和专业水平却没有明显提升。"],
+        ["C", "工作多年，收入不低，却没有留下多少积蓄或资产。"],
+        ["D", "长期处于收入、岗位或生活安排经常变化的不确定状态。"],
+        ["E", "很多重要选择都由他人或外部规则决定，自己很少能掌控。"]
+      ]},
+      { id: "Q12", title: "想象 35 岁时的自己", prompt: "想象 35 岁时，你只能优先实现一种人生状态。你最希望自己拥有哪一种？", options: [
+        ["A", "拥有相对稳定的职业与收入，未来生活可预期。"],
+        ["B", "拥有可观的储蓄与资产，经济上比较宽裕。"],
+        ["C", "在自己擅长的领域达到较高专业水平，完成有挑战的成就。"],
+        ["D", "拥有亲密的关系、良好的健康，以及丰富的生活体验。"],
+        ["E", "可以自主选择工作方式、时间安排和生活地点。"]
+      ]}
+    ];
+
+    const SCORE_MAP = {
+      Q01: { A: "growth", B: "stability", C: "freedom", D: "life", E: "wealth" },
+      Q03: { A: "life", B: "freedom", C: "stability", D: "wealth", E: "growth" },
+      Q06: { A: "growth", B: "life", C: "freedom", D: "stability", E: "wealth" },
+      Q07: { A: "wealth", B: "life", C: "freedom", D: "growth", E: "stability" },
+      Q08: { A: "wealth", B: "freedom", C: "life", D: "growth", E: "stability" },
+      Q09: { A: "wealth", B: "growth", C: "stability", D: "freedom", E: "life" },
+      Q11: { A: "life", B: "growth", C: "wealth", D: "stability", E: "freedom" },
+      Q12: { A: "stability", B: "wealth", C: "growth", D: "life", E: "freedom" }
+    };
+
+    const state = { index: 0, answers: {} };
+    const $ = (id) => document.getElementById(id);
+    const screens = [$("introScreen"), $("quizScreen"), $("resultScreen")];
+
+    function showScreen(target) {
+      screens.forEach((screen) => screen.classList.toggle("active", screen === target));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const question = QUESTIONS[state.index];
+      const selected = state.answers[question.id] || null;
+      const current = state.index + 1;
+      $("questionNumber").textContent = `${String(current).padStart(2, "0")} / ${String(QUESTIONS.length).padStart(2, "0")}`;
+      $("questionKicker").textContent = `SCENE ${String(current).padStart(2, "0")} · ${question.title}`;
+      $("questionTitle").textContent = question.prompt;
+      $("progressFill").style.width = `${(current / QUESTIONS.length) * 100}%`;
+      $("progressTrack").setAttribute("aria-valuenow", String(current - (selected ? 0 : 1)));
+      const options = $("options");
+      options.innerHTML = "";
+      question.options.forEach(([key, text]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `option${selected === key ? " selected" : ""}`;
+        button.setAttribute("aria-pressed", selected === key ? "true" : "false");
+        button.innerHTML = `<span class="option-key">${key}</span><span class="option-text"></span><span class="option-check" aria-hidden="true">✓</span>`;
+        button.querySelector(".option-text").textContent = text;
+        button.addEventListener("click", () => {
+          state.answers[question.id] = key;
+          renderQuestion();
+          // 手机端：选完后短暂停留，自动进入下一题（最后一题仍需点“生成”按钮；仍可点“上一题”修改）
+          if (state.index < QUESTIONS.length - 1) {
+            const fromIndex = state.index;
+            clearTimeout(state.autoTimer);
+            state.autoTimer = setTimeout(() => {
+              if (state.index === fromIndex && state.answers[question.id]) goNext();
+            }, 320);
+          }
+        });
+        options.appendChild(button);
+      });
+      $("prevBtn").disabled = state.index === 0;
+      $("prevBtn").style.opacity = state.index === 0 ? ".35" : "1";
+      const next = $("nextBtn");
+      next.disabled = !selected;
+      next.innerHTML = state.index === QUESTIONS.length - 1
+        ? '生成我的偏好画像 <span class="btn-arrow">↗</span>'
+        : '下一题 <span class="btn-arrow">→</span>';
+    }
+
+    function calculateResult() {
+      const counts = Object.fromEntries(Object.keys(DIMENSIONS).map((key) => [key, 0]));
+      QUESTIONS.forEach((question) => {
+        const option = state.answers[question.id];
+        if (option && SCORE_MAP[question.id] && SCORE_MAP[question.id][option]) {
+          counts[SCORE_MAP[question.id][option]] += 1;
+        }
+      });
+      const sorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      const maxCount = counts[sorted[0]];
+      const mainKeys = sorted.filter((key) => counts[key] === maxCount);
+      const remaining = sorted.filter((key) => !mainKeys.includes(key));
+      const secondCount = remaining.length ? counts[remaining[0]] : 0;
+      const secondaryKeys = secondCount > 0 ? remaining.filter((key) => counts[key] === secondCount) : [];
+      const groups = [];
+      let rank = 1;
+      for (let i = 0; i < sorted.length;) {
+        const value = counts[sorted[i]];
+        const keys = sorted.slice(i).filter((key) => counts[key] === value);
+        groups.push({ rank, count: value, keys });
+        rank += keys.length;
+        i += keys.length;
+      }
+      return {
+        counts, sorted, mainKeys, secondaryKeys, groups,
+        percentages: Object.fromEntries(Object.keys(counts).map((key) => [key, counts[key] / QUESTIONS.length * 100]))
+      };
+    }
+
+    function rankGroupForKey(key, groups) {
+      return groups.find((item) => item.keys.includes(key)) || null;
+    }
+
+    function renderDistribution(result) {
+      const node = $("distribution");
+      node.innerHTML = "";
+      result.sorted.forEach((key) => {
+        const d = DIMENSIONS[key];
+        const pct = Math.round(result.percentages[key]);
+        const rankGroup = rankGroupForKey(key, result.groups);
+        const rankLabel = rankGroup ? `${rankGroup.keys.length > 1 ? "并列" : ""}第 ${rankGroup.rank} 位` : "—";
+        const row = document.createElement("div");
+        row.className = "dimension-row";
+        row.innerHTML = `
+          <div class="dimension-name">${d.label}</div>
+          <div class="dimension-track"><div class="dimension-fill" style="background:${d.color}" data-width="${result.percentages[key]}%"></div></div>
+          <div class="dimension-percent">${pct}%</div>
+          <div class="rank-caption">${result.counts[key] === 0 ? "本次未被优先选中" : rankLabel}</div>`;
+        node.appendChild(row);
+      });
+      requestAnimationFrame(() => node.querySelectorAll(".dimension-fill").forEach((bar) => { bar.style.width = bar.dataset.width; }));
+    }
+
+    function renderInsight(dimensionKey, mode = "main") {
+      const d = DIMENSIONS[dimensionKey];
+      const wrapper = document.createElement("article");
+      wrapper.className = mode === "secondary" ? "secondary-box" : "insight-card";
+      if (mode === "secondary") {
+        wrapper.innerHTML = `<div class="insight-label"><span class="insight-dot" style="background:${d.color}"></span> 次要偏好 · ${d.label}</div><h3 class="insight-title">${d.typeName}</h3><p class="insight-copy"></p>`;
+        wrapper.querySelector(".insight-copy").textContent = SECONDARY_COPY[dimensionKey];
+        return wrapper;
+      }
+      wrapper.innerHTML = `
+        <div class="insight-label"><span class="insight-dot" style="background:${d.color}"></span> ${mode === "main-tie" ? "并列主导偏好" : "你的主导偏好"} · ${d.label}</div>
+        <h3 class="insight-title">${d.typeName}</h3>
+        <p class="insight-copy"></p>
+        <ul class="focus-list">${d.focus.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+        <div class="question-prompt">留给你一个问题：${escapeHTML(d.question)}</div>`;
+      wrapper.querySelector(".insight-copy").textContent = d.description;
+      return wrapper;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function renderResult() {
+      const result = calculateResult();
+      const main = result.mainKeys;
+      const secondary = result.secondaryKeys;
+      const hero = $("resultHero");
+      let title, tagline, overline;
+      if (main.length === 1) {
+        const d = DIMENSIONS[main[0]];
+        title = d.typeName;
+        tagline = d.short;
+        overline = "YOUR LEADING VALUE";
+      } else if (main.length === 2) {
+        title = `${DIMENSIONS[main[0]].label} × ${DIMENSIONS[main[1]].label}`;
+        tagline = `你的选择同时把「${DIMENSIONS[main[0]].label}」和「${DIMENSIONS[main[1]].label}」放在优先位置。对你来说，这两种价值都不是可以轻易让步的条件。`;
+        overline = "TIED LEADING VALUES · 并列主导偏好";
+      } else {
+        title = "多项价值并列主导";
+        tagline = "这次测试中，你没有把某一种价值明显放在其他价值之前。你更像是在几项重要需求之间寻找平衡。";
+        overline = `并列主导 · ${main.map((key) => DIMENSIONS[key].label).join(" / ")}`;
+      }
+      hero.innerHTML = `<div class="result-overline">${escapeHTML(overline)}</div><h2 class="result-title">${escapeHTML(title)}</h2><p class="result-tagline">${escapeHTML(tagline)}</p>`;
+      renderDistribution(result);
+
+      const mainNode = $("mainInsights");
+      mainNode.innerHTML = "";
+      const mainHeading = document.createElement("div");
+      mainHeading.className = "section-heading";
+      mainHeading.innerHTML = `<h2>${main.length === 1 ? "你的主导偏好" : "你的并列主导偏好"}</h2><span>${main.length === 1 ? "LEADING VALUE" : "TIED VALUES"}</span>`;
+      mainNode.appendChild(mainHeading);
+      if (main.length === 1) {
+        mainNode.appendChild(renderInsight(main[0]));
+      } else {
+        main.forEach((key) => mainNode.appendChild(renderInsight(key, "main-tie")));
+      }
+
+      const secondaryNode = $("secondaryInsights");
+      secondaryNode.innerHTML = "";
+      if (secondary.length) {
+        secondaryNode.hidden = false;
+        const secondaryHeading = document.createElement("div");
+        secondaryHeading.className = "section-heading";
+        secondaryHeading.innerHTML = `<h2>同时，你也看重</h2><span>SECONDARY VALUE${secondary.length > 1 ? "S" : ""}</span>`;
+        secondaryNode.appendChild(secondaryHeading);
+        secondary.forEach((key) => secondaryNode.appendChild(renderInsight(key, "secondary")));
+      } else {
+        secondaryNode.hidden = true;
+      }
+
+      const focusNode = $("offerFocus");
+      focusNode.innerHTML = "";
+      main.forEach((key) => {
+        const d = DIMENSIONS[key];
+        const block = document.createElement("div");
+        block.className = "insight-card";
+        block.innerHTML = `<div class="insight-label"><span class="insight-dot" style="background:${d.color}"></span> ${d.label} · ${d.typeName}</div><ul class="focus-list">${d.focus.slice(0, main.length > 2 ? 2 : 4).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+        focusNode.appendChild(block);
+      });
+
+      window.currentResult = result;
+      window.currentHeadline = title;
+      showScreen($("resultScreen"));
+    }
+
+    function buildShareText() {
+      const result = window.currentResult;
+      if (!result) return "";
+      const distribution = result.sorted.map((key) => `${DIMENSIONS[key].label} ${Math.round(result.percentages[key])}%`).join(" · ");
+      const mainLabels = result.mainKeys.map((key) => DIMENSIONS[key].label).join(" × ");
+      return `我的人生价值偏好：${mainLabels}\n${distribution}\n\n你以为你在选 Offer，其实你在选择自己想过的人生。`;
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const lines = [];
+      let line = "";
+      for (const char of Array.from(text)) {
+        const test = line + char;
+        if (line && ctx.measureText(test).width > maxWidth) {
+          lines.push(line);
+          line = char;
+        } else line = test;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawResultCanvas() {
+      const result = window.currentResult;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1450;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      ctx.fillStyle = "#f4f2ec";
+      ctx.fillRect(0, 0, W, canvas.height);
+      ctx.fillStyle = "#273328";
+      roundRect(ctx, 56, 58, 968, 1334, 42);
+      ctx.fill();
+      ctx.fillStyle = "#b8ef6d";
+      roundRect(ctx, 100, 104, 54, 54, 17);
+      ctx.fill();
+      ctx.fillStyle = "#273328";
+      ctx.font = "bold 27px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("向", 127, 142);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#c4d0bf";
+      ctx.font = "600 23px sans-serif";
+      ctx.fillText("人生选择偏好 · VALUE COMPASS", 176, 140);
+      ctx.fillStyle = "#a7b39f";
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText("YOUR VALUE PROFILE", 104, 235);
+      ctx.fillStyle = "#f7f6ef";
+      ctx.font = "bold 64px sans-serif";
+      let title = window.currentHeadline || "你的价值偏好";
+      const titleLines = wrapCanvasText(ctx, title, 855);
+      let y = 323;
+      titleLines.slice(0, 2).forEach((line) => { ctx.fillText(line, 104, y); y += 78; });
+      const main = result.mainKeys.map((key) => DIMENSIONS[key].label).join("、");
+      ctx.fillStyle = "#d5decf";
+      ctx.font = "30px sans-serif";
+      const tagline = result.mainKeys.length === 1 ? DIMENSIONS[result.mainKeys[0]].short : `你的选择把「${main}」放在了优先位置。`;
+      const tagLines = wrapCanvasText(ctx, tagline, 850);
+      tagLines.slice(0, 3).forEach((line) => { ctx.fillText(line, 104, y + 5); y += 47; });
+      y += 70;
+      ctx.fillStyle = "#b8ef6d";
+      ctx.font = "bold 23px sans-serif";
+      ctx.fillText("你的五维偏好分布", 104, y);
+      y += 57;
+      result.sorted.forEach((key) => {
+        const d = DIMENSIONS[key];
+        const pct = result.percentages[key];
+        ctx.fillStyle = "#f7f6ef";
+        ctx.font = "bold 29px sans-serif";
+        ctx.fillText(d.label, 106, y + 5);
+        ctx.fillStyle = "rgba(255,255,255,.15)";
+        roundRect(ctx, 250, y - 20, 590, 16, 8); ctx.fill();
+        ctx.fillStyle = d.color;
+        roundRect(ctx, 250, y - 20, 590 * pct / 100, 16, 8); ctx.fill();
+        ctx.fillStyle = "#f7f6ef";
+        ctx.textAlign = "right";
+        ctx.font = "bold 29px sans-serif";
+        ctx.fillText(`${Math.round(pct)}%`, 965, y + 5);
+        ctx.textAlign = "left";
+        y += 69;
+      });
+      y += 46;
+      ctx.fillStyle = "#aebaa6";
+      ctx.font = "24px sans-serif";
+      ctx.fillText("8 道场景选择的相对偏好 · 不代表人格比例", 104, y);
+      // 填充卡片下半部分：选 Offer 前，问问自己（仅在空间足够时展示）
+      let qy = y + 74;
+      ctx.fillStyle = "#b8ef6d";
+      ctx.font = "bold 23px sans-serif";
+      const blocks = result.mainKeys.slice(0, 2).map((key) => wrapCanvasText((ctx.font = "26px sans-serif", ctx), DIMENSIONS[key].question, 850).slice(0, 2));
+      const need = 46 + blocks.reduce((sum, lines) => sum + lines.length * 40 + 18, 0);
+      if (qy + need <= 1275) {
+        ctx.fillStyle = "#b8ef6d";
+        ctx.font = "bold 23px sans-serif";
+        ctx.fillText("选 Offer 之前，问问自己", 104, qy);
+        qy += 46;
+        ctx.fillStyle = "#e6ecdf";
+        ctx.font = "26px sans-serif";
+        blocks.forEach((lines) => {
+          lines.forEach((line) => { ctx.fillText(line, 104, qy); qy += 40; });
+          qy += 18;
+        });
+      }
+      ctx.fillStyle = "#d5decf";
+      ctx.font = "23px sans-serif";
+      ctx.fillText("看清偏好，再做选择。", 104, 1300);
+      ctx.fillStyle = "#7f9078";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("VALUE COMPASS", 104, 1345);
+      return canvas;
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+
+    function toast(message) {
+      const node = $("toast");
+      node.textContent = message;
+      node.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => node.classList.remove("show"), 2300);
+    }
+
+    // 保存图片：微信 / 小红书等内置浏览器通常不支持 <a download>，
+    // 因此统一把图片显示在弹层里，让用户“长按保存”。
+    function saveResultImage() {
+      try {
+        const dataUrl = drawResultCanvas().toDataURL("image/png");
+        $("modalImg").src = dataUrl;
+        $("imageModal").classList.add("show");
+      } catch (error) {
+        toast("图片生成失败，请截图保存或分享文字结果");
+      }
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        const ok = document.execCommand && document.execCommand("copy");
+        area.remove();
+        return Boolean(ok);
+      } catch (error) {
+        return false;
+      }
+    }
+
+    async function shareResult() {
+      const text = buildShareText();
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "我的人生价值偏好", text });
+          return;
+        }
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("结果文字已复制，可以去分享了");
+        return;
+      } catch (error) { /* 继续尝试备用方案 */ }
+      if (copyTextFallback(text)) {
+        toast("结果文字已复制，可以去分享了");
+        return;
+      }
+      // 最后兜底：弹出文字让用户手动长按复制
+      $("modalText").value = text;
+      $("textModal").classList.add("show");
+      $("modalText").focus();
+      $("modalText").select();
+    }
+    $("modalClose").addEventListener("click", () => { $("imageModal").classList.remove("show"); $("modalImg").removeAttribute("src"); });
+    $("textClose").addEventListener("click", () => $("textModal").classList.remove("show"));
+
+    $("startBtn").addEventListener("click", () => {
+      state.index = 0;
+      state.answers = {};
+      renderQuestion();
+      showScreen($("quizScreen"));
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.index > 0) { state.index -= 1; renderQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    function goNext() {
+      clearTimeout(state.autoTimer);
+      const question = QUESTIONS[state.index];
+      if (!state.answers[question.id]) return;
+      if (state.index < QUESTIONS.length - 1) {
+        state.index += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const completed = QUESTIONS.every((item) => Boolean(state.answers[item.id]));
+        if (completed) renderResult();
+      }
+    }
+    $("nextBtn").addEventListener("click", goNext);
+    // 退出：不用 window.confirm（部分内置浏览器会屏蔽），改为“再点一次确认”
+    $("exitBtn").addEventListener("click", () => {
+      const btn = $("exitBtn");
+      if (btn.dataset.armed === "1") {
+        clearTimeout(state.autoTimer);
+        btn.dataset.armed = "";
+        btn.textContent = "退出测试 ×";
+        showScreen($("introScreen"));
+        return;
+      }
+      btn.dataset.armed = "1";
+      btn.textContent = "再点一次退出（进度不保留）";
+      setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "退出测试 ×"; }, 3000);
+    });
+    $("saveBtn").addEventListener("click", saveResultImage);
+    $("shareBtn").addEventListener("click", shareResult);
+    $("restartBtn").addEventListener("click", () => {
+      state.index = 0;
+      state.answers = {};
+      renderQuestion();
+      showScreen($("quizScreen"));
+    });
+
+    // Development guard: each question must map A-E exactly once across the five dimensions.
+    QUESTIONS.forEach((question) => {
+      const mapped = Object.values(SCORE_MAP[question.id] || {});
+      if (mapped.length !== 5 || new Set(mapped).size !== 5 || mapped.some((key) => !DIMENSIONS[key])) {
+        throw new Error(`评分映射配置错误：${question.id}`);
+      }
+    });
+  </script>
+</body>
+</html>
