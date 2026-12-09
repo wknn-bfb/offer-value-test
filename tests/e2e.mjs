@@ -104,6 +104,7 @@ writeFileSync(path.join(root, "tests", "logic-summary.json"), JSON.stringify(log
 // ---------- 2. 手工路径 ----------
 await load();
 check("入口页显示、开始按钮存在", await ev(`document.getElementById('introScreen').classList.contains('active') && !!document.getElementById('startBtn')`));
+check("统计代码已配置且在线上协议自动注入 hm.js", await ev(`Array.isArray(window._hmt) && (location.protocol.startsWith('http') ? !![...document.scripts].find(s => s.src.includes('hm.baidu.com/hm.js?a45a8b97ff5c03806d41832a97eff166')) : true)`));
 await shot("m390-intro.png");
 await click("#startBtn"); await sleep(500);
 check("进入第 1 题，下一题按钮初始为禁用", await ev(`document.getElementById('nextBtn').disabled && document.getElementById('questionNumber').textContent.includes('01 / 08')`));
